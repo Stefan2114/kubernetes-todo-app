@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: todo-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    # Helps with the MIME type issues by ensuring specific headers
+    nginx.ingress.kubernetes.io/add-base-url: "true"
+spec:
+  rules:
+  - host: todo.test
+    http:
+      paths:
+      - path: /api(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: todo-backend-service
+            port:
+              number: 80
+      - path: /()(.*) # This captures everything else for the frontend
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: todo-frontend-service
+            port:
+              number: 80
