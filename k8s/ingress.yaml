@@ -18,7 +18,7 @@ spec:
             name: todo-backend-service
             port:
               number: 80
-      - path: /()(.*) # This captures everything else for the frontend
+      - path: /()(.*)
         pathType: ImplementationSpecific
         backend:
           service:

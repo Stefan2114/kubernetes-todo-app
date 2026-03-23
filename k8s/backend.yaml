@@ -15,7 +15,7 @@ spec:
       containers:
       - name: server
         image: todo-server:latest
-        imagePullPolicy: Never # Critical: tells K8s not to look on Docker Hub
+        imagePullPolicy: Never
         ports:
         - containerPort: 80
         env:
